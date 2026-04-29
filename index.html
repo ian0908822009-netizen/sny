@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三義木雕 · 百年工藝文化平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700;900&family=Cinzel+Decorative:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wood-dark: #2C1A0E;
+    --wood-mid: #5C3317;
+    --wood-warm: #8B5E3C;
+    --wood-light: #C4956A;
+    --wood-grain: #D4A96A;
+    --gold: #C9963D;
+    --gold-light: #E8C47A;
+    --cream: #F5ECD7;
+    --cream-dark: #EDD9B4;
+    --ink: #1A0F07;
+    --jade: #4A7C59;
+    --jade-light: #6BA87A;
+    --red-accent: #8B2E2E;
+    --text-body: #3D2410;
+    --text-light: #7A5230;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--wood-dark);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    opacity: 0.7;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* WOOD GRAIN TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        88deg,
+        transparent 0px,
+        rgba(255,210,120,0.015) 1px,
+        transparent 2px,
+        transparent 12px
+      ),
+      repeating-linear-gradient(
+        92deg,
+        transparent 0px,
+        rgba(100,50,10,0.03) 1px,
+        transparent 3px,
+        transparent 18px
+      );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(18, 8, 2, 0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201,150,61,0.2);
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(12,5,1,0.95);
+    border-bottom-color: rgba(201,150,61,0.35);
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    background: radial-gradient(circle, rgba(201,150,61,0.15), transparent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,236,215,0.75);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-cart {
+    font-size: 1.1rem;
+    color: var(--cream);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-cart:hover { color: var(--gold); }
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -8px;
+    width: 16px; height: 16px;
+    background: var(--red-accent);
+    border-radius: 50%;
+    font-size: 0.6rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .btn-nav {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 8px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-nav:hover {
+    background: var(--gold);
+    color: var(--wood-dark);
+  }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 1.5px;
+    background: var(--gold-light);
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(92,51,23,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(74,124,89,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(139,94,60,0.3) 0%, transparent 50%),
+      linear-gradient(160deg, #0D0603 0%, #2C1A0E 40%, #1A0F07 100%);
+  }
+
+  /* Animated wood rings */
+  .wood-rings {
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70vmin;
+    height: 70vmin;
+    opacity: 0.12;
+  }
+  .wood-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--wood-grain);
+    animation: ringPulse 8s ease-in-out infinite;
+  }
+  .wood-ring:nth-child(2) { inset: 6%; animation-delay: 0.5s; }
+  .wood-ring:nth-child(3) { inset: 13%; animation-delay: 1s; }
+  .wood-ring:nth-child(4) { inset: 21%; animation-delay: 1.5s; }
+  .wood-ring:nth-child(5) { inset: 30%; animation-delay: 2s; }
+  .wood-ring:nth-child(6) { inset: 40%; animation-delay: 2.5s; }
+  .wood-ring:nth-child(7) { inset: 51%; animation-delay: 3s; }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.01); }
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp 8s ease-in-out infinite;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    20% { opacity: 0.6; transform: translateY(-30px) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.3); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 5%;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.3s;
+  }
+  .hero-badge::before, .hero-badge::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+  .hero-title span {
+    color: var(--gold-light);
+    position: relative;
+  }
+  .hero-title span::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: shimmer 3s ease infinite 2s;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; transform: scaleX(0.8); }
+    50% { opacity: 1; transform: scaleX(1); }
+  }
+
+  .hero-sub {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: rgba(245,236,215,0.6);
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.9s;
+  }
+
+  .hero-desc {
+    font-size: clamp(0.82rem, 1.5vw, 0.95rem);
+    line-height: 1.9;
+    color: rgba(245,236,215,0.55);
+    max-width: 520px;
+    margin: 28px auto 0;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.1s;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.3s;
+  }
+
+  .btn-primary {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--wood-light) 100%);
+    color: var(--wood-dark);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,150,61,0.4); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    padding: 15px 40px;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,236,215,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 2s;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDrop 2s ease infinite;
+  }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(201,150,61,0.6);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* MARQUEE STRIP */
+  .marquee-strip {
+    position: relative;
+    overflow: hidden;
+    background: var(--gold);
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--wood-dark);
+    font-weight: 700;
+    padding: 0 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .marquee-item::after {
+    content: '✦';
+    font-size: 0.5rem;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMON */
+  section { position: relative; z-index: 2; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: rgba(44,26,14,0.8);
+    border-top: 1px solid rgba(201,150,61,0.2);
+    border-bottom: 1px solid rgba(201,150,61,0.2);
+    padding: 50px 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 20px;
+    border-right: 1px solid rgba(201,150,61,0.15);
+    transition: transform 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { transform: translateY(-4px); }
+  .stat-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-unit {
+    font-size: 1rem;
+    color: var(--gold-light);
+  }
+  .stat-label {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,236,215,0.55);
+    margin-top: 6px;
+  }
+
+  /* VALUE STARS */
+  #values {
+    padding: 100px 8%;
+    background: linear-gradient(180deg, #1A0F07 0%, #2C1A0E 100%);
+  }
+  .values-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .value-card {
+    background: rgba(44,26,14,0.6);
+    border: 1px solid rgba(201,150,61,0.1);
+    padding: 40px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+  }
+  .value-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,150,61,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .value-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .value-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,150,61,0.3);
+    background: rgba(92,51,23,0.4);
+  }
+  .value-card:hover::before { opacity: 1; }
+  .value-card:hover::after { transform: scaleX(1); }
+  .value-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(201,150,61,0.4));
+    transition: transform 0.3s;
+  }
+  .value-card:hover .value-icon { transform: scale(1.2) rotate(5deg); }
+  .value-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .value-desc {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: rgba(245,236,215,0.5);
+  }
+
+  /* PRODUCTS */
+  #shop {
+    padding: 100px 8%;
+    background: #0D0603;
+  }
+  .shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .category-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(201,150,61,0.2);
+    overflow: hidden;
+  }
+  .cat-tab {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    padding: 10px 24px;
+    background: transparent;
+    color: rgba(245,236,215,0.5);
+    border: none;
+    border-right: 1px solid rgba(201,150,61,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .cat-tab:last-child { border-right: none; }
+  .cat-tab.active, .cat-tab:hover {
+    background: var(--gold);
+    color: var(--wood-dark);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    background: rgba(26,15,7,0.8);
+    border: 1px solid rgba(201,150,61,0.08);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    group: true;
+  }
+  .product-card:hover {
+    border-color: rgba(201,150,61,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    z-index: 10;
+  }
+  .product-img {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2C1A0E, #1A0F07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-emoji {
+    font-size: 5rem;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+  }
+  .product-card:hover .product-emoji { transform: scale(1.15) translateY(-8px); }
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,6,3,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .overlay-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .overlay-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid rgba(201,150,61,0.5);
+    background: rgba(13,6,3,0.8);
+    color: var(--gold-light);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .overlay-btn:hover {
+    background: var(--gold);
+    color: var(--wood-dark);
+    border-color: var(--gold);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--red-accent);
+    color: white;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+  }
+  .product-badge.jade { background: var(--jade); }
+
+  .product-info {
+    padding: 22px 22px 26px;
+  }
+  .product-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .product-desc {
+    font-size: 0.73rem;
+    color: rgba(245,236,215,0.45);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .price-unit {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.65rem;
+    color: rgba(201,150,61,0.6);
+  }
+  .product-rating {
+    font-size: 0.7rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* STORY SECTION */
+  #story {
+    padding: 120px 8%;
+    background: linear-gradient(160deg, #2C1A0E 0%, #1A0F07 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #story::before {
+    content: '三義';
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(201,150,61,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .story-visual {
+    position: relative;
+    height: 500px;
+  }
+  .story-ring-frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-outer {
+    width: 380px; height: 380px;
+    border: 1px solid rgba(201,150,61,0.3);
+    border-radius: 50%;
+    position: relative;
+    animation: slowSpin 30s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .ring-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .ring-inner {
+    width: 260px; height: 260px;
+    border: 1px solid rgba(201,150,61,0.15);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(44,26,14,0.8), rgba(13,6,3,0.6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slowSpin 20s linear infinite reverse;
+  }
+  .ring-center {
+    font-size: 7rem;
+    animation: slowSpin 20s linear infinite;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.8));
+  }
+
+  .story-content { position: relative; z-index: 1; }
+  .story-timeline {
+    margin-top: 50px;
+    position: relative;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 40px; height: 40px;
+    min-width: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.55rem;
+    color: var(--gold);
+    background: rgba(13,6,3,0.9);
+    z-index: 1;
+  }
+  .timeline-text {}
+  .timeline-year {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(245,236,215,0.6);
+  }
+
+  /* EXPERIENCE / O2O */
+  #experience {
+    padding: 100px 8%;
+    background: #0D0603;
+  }
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .exp-card {
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .exp-card:nth-child(1) { background: rgba(44,26,14,0.7); }
+  .exp-card:nth-child(2) { background: rgba(74,124,89,0.15); }
+  .exp-card:nth-child(3) { background: rgba(139,46,46,0.15); }
+  .exp-card:nth-child(4) { background: rgba(26,15,7,0.9); }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(201,150,61,0.05);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-card:hover { transform: scale(1.01); }
+  .exp-icon { font-size: 3rem; margin-bottom: 24px; display: block; }
+  .exp-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .exp-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .exp-desc {
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: rgba(245,236,215,0.5);
+    margin-bottom: 28px;
+  }
+  .exp-link {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s;
+  }
+  .exp-link:hover { gap: 18px; }
+  .exp-link::after { content: '→'; }
+
+  /* AI CHATBOT TEASER */
+  #ai-section {
+    padding: 100px 8%;
+    background: linear-gradient(160deg, #1A0F07, #2C1A0E);
+    overflow: hidden;
+    position: relative;
+  }
+  .ai-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .chat-mockup {
+    background: rgba(13,6,3,0.8);
+    border: 1px solid rgba(201,150,61,0.2);
+    padding: 30px;
+    position: relative;
+    max-width: 420px;
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(201,150,61,0.15);
+  }
+  .chat-avatar {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--wood-warm));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .chat-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+  .chat-status {
+    font-size: 0.65rem;
+    color: var(--jade-light);
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chat-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--jade-light);
+    border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .chat-msg {
+    margin-bottom: 16px;
+    animation: msgIn 0.5s ease forwards;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg-bubble {
+    padding: 12px 18px;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    max-width: 85%;
+  }
+  .msg-bot { background: rgba(44,26,14,0.8); color: rgba(245,236,215,0.8); border-left: 2px solid var(--gold); }
+  .msg-user { background: rgba(201,150,61,0.15); color: var(--cream); margin-left: auto; text-align: right; border-right: 2px solid var(--wood-light); }
+  .chat-input {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,150,61,0.1);
+  }
+  .chat-input input {
+    flex: 1;
+    background: rgba(44,26,14,0.5);
+    border: 1px solid rgba(201,150,61,0.2);
+    color: var(--cream);
+    padding: 10px 16px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.75rem;
+    outline: none;
+  }
+  .chat-input input:focus { border-color: var(--gold); }
+  .chat-send {
+    padding: 10px 20px;
+    background: var(--gold);
+    border: none;
+    color: var(--wood-dark);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .chat-send:hover { background: var(--gold-light); }
+
+  .ai-features {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .ai-feature {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    border-left: 2px solid rgba(201,150,61,0.2);
+    transition: border-color 0.3s;
+  }
+  .ai-feature:hover { border-color: var(--gold); }
+  .ai-feat-icon {
+    font-size: 1.8rem;
+    min-width: 40px;
+  }
+  .ai-feat-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .ai-feat-desc {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: rgba(245,236,215,0.45);
+  }
+
+  /* CTA SECTION */
+  #cta {
+    padding: 120px 8%;
+    background: linear-gradient(135deg, rgba(201,150,61,0.1) 0%, rgba(44,26,14,0.5) 50%, rgba(74,124,89,0.08) 100%);
+    border-top: 1px solid rgba(201,150,61,0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '木';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 40vw;
+    font-weight: 900;
+    color: rgba(201,150,61,0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .cta-sub {
+    font-size: 0.9rem;
+    color: rgba(245,236,215,0.5);
+    letter-spacing: 0.15em;
+    margin-bottom: 50px;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background: rgba(8,3,1,0.95);
+    border-top: 1px solid rgba(201,150,61,0.15);
+    padding: 70px 8% 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+  }
+  .footer-desc {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: rgba(245,236,215,0.35);
+    margin-bottom: 28px;
+  }
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,150,61,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: rgba(245,236,215,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,150,61,0.1);
+  }
+  .footer-col-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+  .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(245,236,215,0.35);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,150,61,0.1);
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .footer-copy {
+    font-size: 0.7rem;
+    color: rgba(245,236,215,0.2);
+    letter-spacing: 0.1em;
+  }
+  .footer-cert {
+    display: flex;
+    gap: 20px;
+    font-size: 0.65rem;
+    color: rgba(245,236,215,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* MOBILE */
+  @media (max-width: 1024px) {
+    .values-grid { grid-template-columns: repeat(3, 1fr); }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 5%; }
+    .nav-links, .btn-nav { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+
+    .values-header { grid-template-columns: 1fr; gap: 30px; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+
+    .story-layout { grid-template-columns: 1fr; }
+    .story-visual { height: 300px; }
+    .ring-outer { width: 260px; height: 260px; }
+    .ring-inner { width: 180px; height: 180px; }
+
+    .experience-grid { grid-template-columns: 1fr; }
+
+    .ai-layout { grid-template-columns: 1fr; }
+    .chat-mockup { max-width: 100%; }
+
+    .stats-bar { grid-template-columns: 1fr 1fr; padding: 40px 5%; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .exp-card { padding: 40px 30px; }
+
+    .cursor, .cursor-ring { display: none; }
+    body { cursor: auto; }
+  }
+
+  @media (max-width: 480px) {
+    .values-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Mobile Nav Overlay */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,3,1,0.98);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.2em;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute;
+    top: 30px; right: 30px;
+    font-size: 1.5rem;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#hero" onclick="closeMobileNav()">首頁</a>
+  <a href="#story" onclick="closeMobileNav()">品牌故事</a>
+  <a href="#shop" onclick="closeMobileNav()">木藝商城</a>
+  <a href="#experience" onclick="closeMobileNav()">體驗預約</a>
+  <a href="#ai-section" onclick="closeMobileNav()">智能客服</a>
+  <a href="#cta" onclick="closeMobileNav()">聯絡我們</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <div class="logo-icon">🌿</div>
+    三義木雕
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">品牌故事</a></li>
+    <li><a href="#values">核心理念</a></li>
+    <li><a href="#shop">木藝商城</a></li>
+    <li><a href="#experience">體驗預約</a></li>
+    <li><a href="#ai-section">智能客服</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav">加入會員</button>
+    <div class="nav-cart">
+      🛒
+      <span class="cart-badge">3</span>
+    </div>
+    <div class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="wood-rings">
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+    <div class="wood-ring"></div>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particle" style="left:15%;bottom:20%;animation-delay:0s;animation-duration:9s"></div>
+  <div class="particle" style="left:25%;bottom:30%;animation-delay:2s;animation-duration:7s"></div>
+  <div class="particle" style="left:40%;bottom:15%;animation-delay:4s;animation-duration:11s"></div>
+  <div class="particle" style="left:60%;bottom:25%;animation-delay:1s;animation-duration:8s"></div>
+  <div class="particle" style="left:75%;bottom:20%;animation-delay:3s;animation-duration:10s"></div>
+  <div class="particle" style="left:85%;bottom:35%;animation-delay:5s;animation-duration:6s"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">百年傳承 · 客家工藝 · 全球藝術平台</div>
+    <h1 class="hero-title">三義<span>木雕</span><br>百年之藝</h1>
+    <p class="hero-sub">Where Ancient Craft Meets Modern Soul</p>
+    <p class="hero-desc">從奇木到藝術，從山城到世界。每一刀每一鑿，都是時光與土地的對話。三義木雕，傳承客家九十年的溫度與靈魂。</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('#shop')"><span>探索木藝商城</span></button>
+      <button class="btn-outline" onclick="scrollTo('#story')">認識我們的故事</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">SCROLL</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">三義木雕 · 百年工藝</span>
+    <span class="marquee-item">綠檀木 · 牛樟木 · 台灣檜木</span>
+    <span class="marquee-item">客家庄文化傳承</span>
+    <span class="marquee-item">藝術品收藏 · 文創商品</span>
+    <span class="marquee-item">DIY 彩繪體驗</span>
+    <span class="marquee-item">線上線下 OMO 融合</span>
+    <span class="marquee-item">AI 智能推薦系統</span>
+    <span class="marquee-item">三義木雕 · 百年工藝</span>
+    <span class="marquee-item">綠檀木 · 牛樟木 · 台灣檜木</span>
+    <span class="marquee-item">客家庄文化傳承</span>
+    <span class="marquee-item">藝術品收藏 · 文創商品</span>
+    <span class="marquee-item">DIY 彩繪體驗</span>
+    <span class="marquee-item">線上線下 OMO 融合</span>
+    <span class="marquee-item">AI 智能推薦系統</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-number"><span class="count" data-target="90">0</span><span class="stat-unit">+</span></div>
+    <div class="stat-label">年工藝傳承</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number"><span class="count" data-target="500">0</span><span class="stat-unit">+</span></div>
+    <div class="stat-label">精品藝術收藏</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number"><span class="count" data-target="30">0</span><span class="stat-unit">+</span></div>
+    <div class="stat-label">駐藝師傅</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number"><span class="count" data-target="12">0</span><span class="stat-unit">國</span></div>
+    <div class="stat-label">全球藝術推廣</div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="values-header">
+    <div class="reveal-left">
+      <div class="section-label">核心理念</div>
+      <h2 class="section-title">五星價值<em>主張</em></h2>
+    </div>
+    <p class="reveal-right" style="font-family:'Noto Serif TC',serif;font-size:0.9rem;line-height:1.9;color:rgba(245,236,215,0.5);">
+      我們以感性行銷的五星理論為核心，將三義木雕從「商品」昇華為「文化體驗」，讓每位消費者不只是購買一件藝品，而是感受一段有溫度的故事。
+    </p>
+  </div>
+  <div class="values-grid reveal">
+    <div class="value-card">
+      <span class="value-icon">📖</span>
+      <div class="value-name">故事性</div>
+      <div class="value-desc">傳遞三義木雕九十年歷史脈絡，讓每件作品訴說屬於它的客家庄故事。</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🔗</span>
+      <div class="value-name">關聯性</div>
+      <div class="value-desc">連結客家族群、地方風情與木雕藝術，使產品成為文化的活生生載體。</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">✨</span>
+      <div class="value-name">體驗性</div>
+      <div class="value-desc">線上沉浸式瀏覽，無縫引導至線下DIY彩繪與木雕博物館實地體驗。</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🎨</span>
+      <div class="value-name">創意性</div>
+      <div class="value-desc">從傳統神像到現代文創，展現木雕無限可能，打造生活美學新視野。</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">💎</span>
+      <div class="value-name">價值性</div>
+      <div class="value-desc">凸顯藝術品無形價值，讓消費者認同美學內涵，超越純粹的價格比較。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="shop-header">
+    <div class="reveal">
+      <div class="section-label">木藝商城</div>
+      <h2 class="section-title">精選<em>珍藏</em></h2>
+    </div>
+    <div class="category-tabs reveal">
+      <button class="cat-tab active" onclick="filterCat(this,'all')">全部</button>
+      <button class="cat-tab" onclick="filterCat(this,'collect')">藝術收藏</button>
+      <button class="cat-tab" onclick="filterCat(this,'fengshui')">風水擺飾</button>
+      <button class="cat-tab" onclick="filterCat(this,'lifestyle')">生活文創</button>
+    </div>
+  </div>
+  <div class="products-grid reveal" id="productsGrid">
+    <!-- Products injected by JS -->
+  </div>
+  <div style="text-align:center;margin-top:50px;" class="reveal">
+    <button class="btn-outline" style="padding:16px 50px;font-size:0.85rem;letter-spacing:0.2em;">查看全部藝品 →</button>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-layout">
+    <div class="story-visual reveal-left">
+      <div class="story-ring-frame">
+        <div class="ring-outer">
+          <div class="ring-dot"></div>
+          <div class="ring-inner">
+            <div class="ring-center">🪵</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="story-content reveal-right">
+      <div class="section-label">品牌故事</div>
+      <h2 class="section-title">從山城到<em>世界</em></h2>
+      <p style="font-family:'Noto Serif TC',serif;font-size:0.9rem;line-height:2;color:rgba(245,236,215,0.55);margin-top:24px;">
+        三義，坐落苗栗山城，客家文化的深根之地。這裡的木雕藝術，從最初的天然奇木，歷經外銷全盛期，到今日的精緻藝術創作，承載了一代代師傅的汗水與堅持。
+      </p>
+      <div class="story-timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item">
+          <div class="timeline-dot">1930s</div>
+          <div class="timeline-text">
+            <div class="timeline-year">1930年代 · 萌芽期</div>
+            <div class="timeline-desc">三義木雕起源於天然奇木的運用，客家師傅以靈巧雙手，化腐朽為神奇。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">1970s</div>
+          <div class="timeline-text">
+            <div class="timeline-year">1970年代 · 全盛期</div>
+            <div class="timeline-desc">外銷歐美市場的黃金年代，三義木雕享譽國際，成為台灣工藝外交名片。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2000s</div>
+          <div class="timeline-text">
+            <div class="timeline-year">2000年代 · 轉型期</div>
+            <div class="timeline-desc">面對進口廉價品衝擊，三義木雕師傅積極轉型，深化藝術創作與文化觀光。</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">NOW</div>
+          <div class="timeline-text">
+            <div class="timeline-year">現今 · 數位新生</div>
+            <div class="timeline-desc">以數位科技結合百年工藝，打造線上線下融合的全球木雕文化推廣平台。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal" style="text-align:center;margin-bottom:20px;">
+    <div class="section-label" style="justify-content:center;">O2O 體驗</div>
+    <h2 class="section-title">線上<em>線下</em>融合體驗</h2>
+  </div>
+  <div class="experience-grid reveal">
+    <div class="exp-card">
+      <span class="exp-icon">🦆</span>
+      <div class="exp-tag">DIY 工坊</div>
+      <h3 class="exp-title">木鴨彩繪體驗</h3>
+      <p class="exp-desc">親手為木鴨上色彩繪，感受木雕的溫度與質感。適合親子同樂，帶走屬於自己的獨一無二作品。每場次 2-3 小時，需提前預約。</p>
+      <a href="#" class="exp-link">立即預約</a>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🏛️</span>
+      <div class="exp-tag">文化導覽</div>
+      <h3 class="exp-title">木雕博物館參觀</h3>
+      <p class="exp-desc">深入了解三義木雕的歷史脈絡，欣賞頂級藝師精品，聆聽客家庄文化故事。含專人導覽，可預約中英日語導覽服務。</p>
+      <a href="#" class="exp-link">預約導覽</a>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🤖</span>
+      <div class="exp-tag">線上優惠</div>
+      <h3 class="exp-title">掃碼來店好禮</h3>
+      <p class="exp-desc">線上下載專屬優惠券，來店出示享有特別折扣。掃描商品 QR Code，立即了解作品創作故事與師傅介紹，購物同時豐富文化體驗。</p>
+      <a href="#" class="exp-link">獲取優惠券</a>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🌟</span>
+      <div class="exp-tag">年度盛事</div>
+      <h3 class="exp-title">三義木雕藝術節</h3>
+      <p class="exp-desc">結合線上集章任務與線下展覽活動，參與扭蛋遊戲、藝師創作直播，打卡分享贏好禮。與全球木雕愛好者共同慶典，傳遞台灣工藝之美。</p>
+      <a href="#" class="exp-link">活動詳情</a>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai-section">
+  <div class="ai-layout">
+    <div class="reveal-left">
+      <div class="section-label">智慧科技</div>
+      <h2 class="section-title">AI 沉浸式<br><em>購物體驗</em></h2>
+      <p style="font-family:'Noto Serif TC',serif;font-size:0.88rem;line-height:2;color:rgba(245,236,215,0.5);margin:24px 0 40px;">
+        導入 RAG 檢索增強技術，當您瀏覽任一木雕作品時，AI 即時生成該木材、作品與客家文化的深度故事，讓購物成為一場文化旅程。
+      </p>
+      <div class="ai-features">
+        <div class="ai-feature">
+          <div class="ai-feat-icon">🔍</div>
+          <div>
+            <div class="ai-feat-title">RAG 智能推薦</div>
+            <div class="ai-feat-desc">依據瀏覽行為即時推薦符合品味的藝品，從材質、風格到師傅背景精準匹配。</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feat-icon">💬</div>
+          <div>
+            <div class="ai-feat-title">24小時智能客服</div>
+            <div class="ai-feat-desc">整合 LINE OA，隨時解答材質、尺寸、訂製詢問，自動推播限定優惠資訊。</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feat-icon">📊</div>
+          <div>
+            <div class="ai-feat-title">CRM 精準貼標</div>
+            <div class="ai-feat-desc">依據購買偏好與線下互動紀錄自動分眾，為每位顧客打造個人化再行銷體驗。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="chat-mockup">
+        <div class="chat-header">
+          <div class="chat-avatar">🌿</div>
+          <div>
+            <div class="chat-name">三義木雕智能助理</div>
+            <div class="chat-status">線上中 · 即時回覆</div>
+          </div>
+        </div>
+        <div id="chatMessages">
+          <div class="chat-msg">
+            <div class="msg-bubble msg-bot">您好！歡迎來到三義木雕。我可以為您介紹任何作品的歷史故事、木材特性，或協助查詢訂單。請問有什麼需要？</div>
+          </div>
+          <div class="chat-msg">
+            <div class="msg-bubble msg-user">請介紹一下綠檀木聚寶盆</div>
+          </div>
+          <div class="chat-msg" id="aiResponse" style="opacity:0;animation:none;">
+            <div class="msg-bubble msg-bot">綠檀木（學名：Bulnesia sarmientoi）產自南美洲，擁有天然木香。其密度極高，木紋如行雲流水，是頂級風水擺件首選。三義師傅以傳統鑿刻工法打造，每件均有獨特紋路，象徵財富匯聚、好運盈門。✦</div>
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="詢問任何木雕問題…" onkeypress="handleChatKey(event)">
+          <button class="chat-send" onclick="sendChat()">送出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">開始您的木藝收藏之旅</h2>
+    <p class="cta-sub">每一件作品，都是時光與土地的結晶</p>
+    <div class="cta-btns">
+      <button class="btn-primary" onclick="scrollTo('#shop')"><span>立即逛商城</span></button>
+      <button class="btn-outline" style="padding:16px 40px;" onclick="scrollTo('#experience')">預約線下體驗</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">三義木雕</div>
+      <p class="footer-desc">苗栗三義，客家庄孕育的百年木雕工藝。我們致力將傳統工藝與現代設計融合，為全球愛好者帶來具有溫度與故事的藝術收藏品。</p>
+      <div class="social-links">
+        <a class="social-link" href="#">f</a>
+        <a class="social-link" href="#">in</a>
+        <a class="social-link" href="#">IG</a>
+        <a class="social-link" href="#">LINE</a>
+        <a class="social-link" href="#">YT</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">快速導航</div>
+      <ul class="footer-links">
+        <li><a href="#hero">首頁</a></li>
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#values">核心理念</a></li>
+        <li><a href="#shop">木藝商城</a></li>
+        <li><a href="#experience">體驗預約</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">商品分類</div>
+      <ul class="footer-links">
+        <li><a href="#">開運聚寶盆</a></li>
+        <li><a href="#">風水擺飾</a></li>
+        <li><a href="#">神像雕刻</a></li>
+        <li><a href="#">動物藝品</a></li>
+        <li><a href="#">生活文創</a></li>
+        <li><a href="#">客製化訂製</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">聯絡資訊</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 苗栗縣三義鄉木雕街</a></li>
+        <li><a href="#">📞 +886-37-876-XXX</a></li>
+        <li><a href="#">✉ info@sanyiwood.com.tw</a></li>
+        <li><a href="#">🕘 09:00 – 18:00 (每日)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 三義木雕文化平台 · 版權所有 · All Rights Reserved</div>
+    <div class="footer-cert">
+      <span>隱私政策</span>
+      <span>服務條款</span>
+      <span>退換貨政策</span>
+      <span>SSL 安全交易</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom Cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .product-card, .exp-card, .value-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursorRing.style.width = '56px';
+    cursorRing.style.height = '56px';
+    cursorRing.style.borderColor = 'rgba(201,150,61,0.9)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursorRing.style.width = '36px';
+    cursorRing.style.height = '36px';
+    cursorRing.style.borderColor = 'rgba(232,196,122,0.7)';
+  });
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile nav
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Smooth scroll
+function scrollTo(selector) {
+  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.querySelector('.count')) startCounting(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Counter
+function startCounting(container) {
+  container.querySelectorAll('.count').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(current);
+    }, 20);
+  });
+}
+
+// Products data
+const products = [
+  { id:1, cat:'collect', emoji:'🦅', badge:'藝術珍藏', badgeClass:'', category:'藝術收藏', name:'老鷹展翅 牛樟木雕', desc:'牛樟木頂級原木，師傅手工鑿刻，羽翼細節栩栩如生。', price:'NT$38,000', rating:'⭐ 4.9 (28)' },
+  { id:2, cat:'fengshui', emoji:'🐉', badge:'', badgeClass:'', category:'風水擺飾', name:'龍柏文昌筆組', desc:'龍柏木天然香氣，祈求文運亨通，書房擺設首選。', price:'NT$3,200', rating:'⭐ 4.8 (62)' },
+  { id:3, cat:'collect', emoji:'💰', badge:'熱銷', badgeClass:'', category:'藝術收藏', name:'綠檀木聚寶盆', desc:'南美洲綠檀木，天然木香持久，招財納福風水聖品。', price:'NT$12,800', rating:'⭐ 5.0 (41)' },
+  { id:4, cat:'lifestyle', emoji:'🍵', badge:'新品', badgeClass:'jade', category:'生活文創', name:'綠檀木茶盤', desc:'精工榫卯結構，茶水不殘留，結合生活美學與工藝。', price:'NT$4,500', rating:'⭐ 4.7 (33)' },
+  { id:5, cat:'fengshui', emoji:'🙏', badge:'', badgeClass:'', category:'風水擺飾', name:'媽祖神像 檜木雕', desc:'台灣檜木清香，傳統工法精雕，供奉庇護家宅平安。', price:'NT$28,000', rating:'⭐ 4.9 (15)' },
+  { id:6, cat:'lifestyle', emoji:'🗝️', badge:'', badgeClass:'', category:'生活文創', name:'木鴨鑰匙圈', desc:'小巧可愛，手感溫潤。彩繪木鴨任選圖案，隨身攜帶好運。', price:'NT$380', rating:'⭐ 4.6 (128)' },
+];
+
+function renderProducts(cat) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-emoji">${p.emoji}</div>
+        ${p.badge ? `<div class="product-badge ${p.badgeClass}">${p.badge}</div>` : ''}
+        <div class="product-overlay">
+          <div class="overlay-actions">
+            <button class="overlay-btn">加入收藏</button>
+            <button class="overlay-btn">查看詳情</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price} <span class="price-unit">起</span></div>
+          <div class="product-rating">${p.rating}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+renderProducts('all');
+
+// Chat
+const chatResponses = [
+  '這是一個很棒的問題！三義的師傅們用傳統榫卯工法，讓每件作品都能傳世百年。',
+  '牛樟木擁有獨特香氣，具有防蟲防腐效果，是台灣最珍貴的木材之一。收藏牛樟木雕不僅是藝術投資，更是文化傳承。',
+  '我們提供客製化雕刻服務，從設計圖稿到完成約需 4-8 週，詳細可聯繫我們的專業顧問。',
+  '三義 DIY 體驗活動每周末都有開放，包含木鴨彩繪、小木偶組合，親子同樂超推薦！',
+];
+
+let chatCount = 0;
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const container = document.getElementById('chatMessages');
+  container.innerHTML += `<div class="chat-msg"><div class="msg-bubble msg-user">${msg}</div></div>`;
+  input.value = '';
+  setTimeout(() => {
+    const resp = chatResponses[chatCount % chatResponses.length];
+    chatCount++;
+    container.innerHTML += `<div class="chat-msg" style="animation:msgIn 0.5s ease forwards;"><div class="msg-bubble msg-bot">${resp}</div></div>`;
+    container.scrollTop = container.scrollHeight;
+  }, 800);
+}
+
+function handleChatKey(e) { if (e.key === 'Enter') sendChat(); }
+
+// Trigger AI response after 1.5s
+setTimeout(() => {
+  const el = document.getElementById('aiResponse');
+  if (el) {
+    el.style.opacity = '1';
+    el.style.animation = 'msgIn 0.5s ease forwards';
+  }
+}, 1500);
+</script>
+</body>
+</html>
